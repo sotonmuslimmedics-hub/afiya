@@ -68,7 +68,12 @@ export default function Detail() {
           </a>
           <h3>Concern</h3>
         </div>
-        <p className="error-text" style={{ padding: '16px 20px' }}>{error}</p>
+        <p className="error-text" style={{ padding: '16px 20px 0' }}>{error}</p>
+        <div style={{ padding: '12px 20px' }}>
+          <button className="btn btn-secondary btn-block" onClick={() => { setError(''); load(); }}>
+            Try again
+          </button>
+        </div>
       </>
     );
   }

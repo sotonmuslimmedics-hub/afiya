@@ -92,7 +92,15 @@ export default function Inbox() {
         </div>
       </div>
       <div className="inbox-list">
-        {error && <p className="error-text" style={{ padding: '16px 20px' }}>{error}</p>}
+        {error && (
+          <div style={{ padding: '16px 20px' }}>
+            <p className="error-text">{error}</p>
+            <button className="btn btn-secondary btn-block" onClick={() => { setError(''); setItems(null); load(); }}>
+              Try again
+            </button>
+          </div>
+        )}
+        {!items && !error && <div className="center-loading">Loading…</div>}
         {items && filtered.length === 0 && (
           <div className="thread-empty">No concerns here yet.</div>
         )}
